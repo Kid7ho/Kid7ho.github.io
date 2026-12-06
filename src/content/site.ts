@@ -254,8 +254,9 @@ export const research = {
         en: 'Self-Claimed Authority Cues and Application-Layer Fact Verification in a Korean-Language Commercial Generative Search API',
         ko: '한국어 상용 생성형 검색 API의 자기주장 권위 단서와 응용 계층 사실검증',
       } as Text,
-      venue: { en: 'Korea AI 2026', ko: '제7회 한국 인공지능 학술대회' } as Text,
+      venue: { en: 'Korea AI 2026, Oral (online)', ko: '제7회 한국 인공지능 학술대회, 온라인 Oral' } as Text,
       links: [
+        { label: { en: 'Code', ko: '코드' }, href: 'https://github.com/Riverwon2/koreaai-Liner' },
         { label: { en: 'Conference website', ko: '학술대회 홈페이지' }, href: 'https://koreaai.org/' },
       ] as LinkItem[],
       role: { en: 'Co-built experimental data and reviewed the manuscript', ko: '실험 데이터 공동 구축, 논문 검수' } as Text,
@@ -292,6 +293,7 @@ export const featured: Project = {
   links: [
     { label: { en: 'Open KakaoTalk channel', ko: '카카오톡 채널 열기' }, href: 'https://pf.kakao.com/_FZXrX' },
     { label: { en: 'View code', ko: '코드 보기' }, href: 'https://github.com/Kid7ho/yai_ai_health_check' },
+    { label: { en: 'YAI × Liner overview', ko: 'YAI × Liner 산학협력 소개' }, href: 'https://github.com/Kid7ho/YAICON-YAI-Liner' },
   ],
 };
 
@@ -299,6 +301,26 @@ export const featured: Project = {
 // To feature a new project, add it here with isNew: true and remove the flag from the old one.
 export const projects: Project[] = [
   featured,
+  {
+    slug: 'yai-liner',
+    title: { en: 'YAI × Liner Industry-Academia Collaboration', ko: 'YAI × Liner 산학협력' },
+    period: { en: 'Jul 2026 – Nov 2026', ko: '2026.07 – 2026.11' },
+    summary: {
+      en: 'Liner asked us to find uses for its new API. We took it into both a contest and research: AI Health Guardian won the Gyeonggi Volunteer Center Chairperson’s Award, and two papers were presented orally at Korea AI 2026 and HCLT 2026. Presented at YAICON with the YAI 18th cohort.',
+      ko: 'Liner가 새로 만든 API의 쓰임새를 찾아 달라는 요청에, 공모전(산업)과 학술대회(연구)에 함께 도전했습니다. AI 건강지킴이는 경기도자원봉사센터이사장상을 받았고, 논문 2편은 한국 인공지능 학술대회와 HCLT 2026에서 Oral로 발표했습니다. YAI 18기 YAICON에서 발표했습니다.',
+    },
+    role: {
+      en: 'Contest team lead on a five-person team; co-author of both papers (co-built experimental data, reviewed the manuscripts)',
+      ko: '5인 팀에서 공모전 팀장, 논문 2편 공저자(실험 데이터 공동 구축, 논문 검수)',
+    },
+    stack: 'Liner API (Academic Search, Search Agent, Model), Python',
+    links: [
+      { label: { en: 'Project overview', ko: '프로젝트 소개' }, href: 'https://github.com/Kid7ho/YAICON-YAI-Liner' },
+      { label: { en: 'Contest code', ko: '공모전 코드' }, href: 'https://github.com/Kid7ho/yai_ai_health_check' },
+      { label: { en: 'Paper 1 code', ko: '논문 1 코드' }, href: 'https://github.com/Riverwon2/koreaai-Liner' },
+      { label: { en: 'Paper 2 code', ko: '논문 2 코드' }, href: 'https://github.com/choiyh592/How_You_Mark_It_Matters' },
+    ],
+  },
   {
     slug: 'mapmory',
     title: { en: 'Mapmory', ko: 'Mapmory' },

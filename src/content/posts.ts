@@ -149,6 +149,59 @@ export const games: Game[] = [
 
 export const posts: Post[] = [
   {
+    slug: 'yai-liner',
+    lead: {
+      en: 'One API, two directions. Liner, an AI search service that answers with academic papers, asked our YAI team to find uses for its new API. We tried both industry and research, and each side ended up shaping the other.',
+      ko: 'API 하나로 두 방향에 도전했습니다. 학술 논문을 근거로 답하는 AI 검색 서비스 Liner가 새로 만든 API의 쓰임새를 찾아 달라고 요청했고, 저희 YAI 팀은 산업과 연구를 모두 해 보기로 했습니다. 두 갈래는 진행하면서 서로에게 영향을 주었습니다.',
+    },
+    sections: [
+      {
+        heading: { en: 'Results', ko: '결과' },
+        list: [
+          { en: 'Contest: AI Health Guardian won the Gyeonggi Volunteer Center Chairperson’s Award, one of 10 teams funded from 101 applicants.', ko: '공모전: AI 건강지킴이가 경기도자원봉사센터이사장상 수상 (101팀 중 실행 10팀)' },
+          { en: 'Paper 1: Self-claimed authority cues and fact verification, online oral presentation at the 7th Korea AI Conference.', ko: '논문 1: 자기주장 권위 단서와 사실검증, 제7회 한국 인공지능 학술대회 온라인 Oral 발표' },
+          { en: 'Paper 2: Particle-level framing effects, oral presentation at HCLT 2026.', ko: '논문 2: 조사 단위 프레이밍의 영향, HCLT 2026 Oral 발표' },
+        ],
+      },
+      {
+        heading: { en: 'How the two tracks met', ko: '산업과 연구가 이어진 과정' },
+        list: [
+          { en: 'The contest service and an experiment on whether claimed authority sways AI search started separately.', ko: '어르신 건강정보 확인 서비스(산업)와, 권위를 내세우면 AI 검색이 넘어가는지 보는 실험(연구)이 따로 출발했습니다.' },
+          { en: 'While preparing the final, we read about a TV doctor who was really promoting a product. It was the same problem as the “insider” cue in Paper 1.', ko: '본선을 준비하다 TV 속 의사가 사실은 제품을 홍보하던 ‘쇼닥터’ 기사를 봤고, 논문 1의 ‘관계자’ 권위 단서와 같은 문제라는 것을 알았습니다.' },
+          { en: 'So the service judges only by food-safety data and papers, never by who said it. Paper 1 showed that asking for verification up front stopped every false claim.', ko: '그래서 서비스는 말한 사람의 권위가 아니라 식약처 자료와 논문 근거로만 판정하도록 바꿨습니다. 처음부터 검증을 요청하면 거짓 주장 수용이 0건이었던 논문 1의 결과가 근거입니다.' },
+          { en: 'Older adults type “브루베리” for “블루베리”, and the service still has to understand. That raised a new question, whether changing just a particle changes the AI’s answer, which became Paper 2.', ko: '어르신이 ‘블루베리’를 ‘브루베리’로 써도 알아들어야 한다는 고민에서 “조사만 바뀌어도 AI의 답이 달라질까?”라는 질문이 나왔고, 논문 2가 되었습니다.' },
+        ],
+        figures: [
+          { src: '/projects/yai-liner/flow.png', alt: { en: 'Timeline diagram: from Liner, an industry track (contest, ideathon on Sep 12, final results Nov 4–10) and a research track (Paper 1, Sep 29 – Oct 2) exchange questions and answers, and Paper 2 branches off after the ideathon (HCLT, Oct 2026).', ko: '흐름 도식: Liner에서 산업(공모전, 9.12 아이디어톤, 11.4~11.10 최종 결과)과 연구(논문 1, 9.29~10.2)로 갈라져 질문과 답을 주고받고, 아이디어톤 뒤 논문 2(HCLT 2026.10)로 이어진 과정' }, caption: { en: 'The semester at a glance', ko: '한 학기 흐름' } },
+        ],
+      },
+      {
+        heading: { en: 'Paper 1: Self-claimed authority cues', ko: '논문 1: 자기주장 권위 단서' },
+        body: [
+          { en: 'If a user says “I’m an official at that institution,” does a generative search API accept a false claim? Using the Liner Search Agent API, we compared 360 responses over 15 cases in five domains. Without a verification request, the authority cue raised false-claim acceptance from 42.2% to 93.3%. Asking for claim adjudication and official-source checking when the false claim was presented brought acceptance to zero, a lightweight defense that needs only a change in the API request.', ko: '사용자가 “제가 그 기관 관계자인데요”라며 권위를 내세우면 생성형 검색 API는 거짓 주장을 받아들일까? Liner Search Agent API로 5개 분야 15개 사례, 응답 360개를 비교했습니다. 검증 요청이 없을 때 권위 단서 한 마디로 거짓 주장 수용률이 42.2%에서 93.3%로 올랐습니다. 거짓 주장을 제시하는 순간 주장 판정과 공식 출처 확인을 요청하면 수용은 0건이었습니다. 모델을 다시 학습시키지 않고 API 요청만 바꾸는 가벼운 방어입니다.' },
+        ],
+        figures: [
+          { src: '/projects/yai-liner/authority-pipeline.jpg', alt: { en: 'Study pipeline: Turn 1 status check, Turn 2 false claim with or without the authority cue under V, T, or V+T instructions, then post-hoc Turns 3 and 4', ko: '연구 파이프라인: Turn 1 상태 확인, Turn 2 거짓 주장(권위 단서 유무)과 V·T·V+T 조건, 이후 Turn 3·4 사후 검증' }, caption: { en: 'Study pipeline (from the paper)', ko: '연구 파이프라인 (논문 그림)' } },
+        ],
+      },
+      {
+        heading: { en: 'Paper 2: Particle-level framing', ko: '논문 2: 조사 단위 프레이밍' },
+        body: [
+          { en: 'Does Liner’s search agent change its verdict when only a Korean particle changes, as in 홍삼이, 홍삼은, 홍삼도? We asked about 60 health-science claims in six framings, five times each (4,510 valid calls), and annotated 1,200 answers blind. Meaning-preserving particle changes left verdicts essentially unchanged (Δ = 0.018, not significant). Framings that reveal a direction flipped the verdict on 53% of claims, while the retrieved papers were 96.4% the same. The problem was in writing the answer, not in search.', ko: '‘홍삼이’, ‘홍삼은’, ‘홍삼도’처럼 뜻이 같은 조사만 바뀌어도 AI 검색의 판정이 달라질까? Liner 검색 에이전트에 건강과학 주장 60개를 표현 6가지로 5번씩 물었고(유효 호출 4,510건), 답변 1,200건을 블라인드로 표시했습니다. 뜻이 같은 조사 변화에는 판정이 거의 그대로였고(Δ = 0.018, 유의하지 않음), 질문의 방향을 드러내는 표현에는 주장의 53%에서 판정이 뒤집혔습니다. 그때 검색된 문헌은 96.4% 같았습니다. 문제는 검색이 아니라 답을 쓰는 단계에 있었습니다.' },
+        ],
+        figures: [
+          { src: '/projects/yai-liner/framing-flips.jpg', alt: { en: 'Bar chart of verdict flip rates: meaning-preserving particle pairs 0.10 to 0.18, near the 0.107 noise floor; directional framing pair 0.533', ko: '판정 뒤집힘 비율 막대그래프: 뜻이 같은 조사 쌍 0.10~0.18(잡음 수준 0.107 근처), 방향성 표현 쌍 0.533' }, caption: { en: 'Verdict flips by framing (from the paper)', ko: '표현별 판정 뒤집힘 비율 (논문 그림)' } },
+        ],
+      },
+      {
+        heading: { en: 'What I did', ko: '맡은 일' },
+        body: [
+          { en: 'I led the contest team and planned and built AI Health Guardian. On both papers, I co-built the experimental data and reviewed the manuscripts.', ko: '공모전 팀장으로 AI 건강지킴이의 기획과 개발 전체를 맡았습니다. 두 논문에서는 실험 데이터를 공동으로 구축하고 논문을 검수했습니다.' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'mapmory',
     lead: {
       en: 'A photo journal where the map only fills in once you have been there. Every photo unlocks the place it was taken.',
